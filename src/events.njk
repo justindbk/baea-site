@@ -1,0 +1,30 @@
+---
+layout: base.njk
+title: Events
+permalink: /events/
+---
+{% from "partials.njk" import eventCard %}
+
+<section class="page-head wrap">
+  <p class="label">Events</p>
+  <h1>Meetups, tours and conversations across the Bay Area.</h1>
+  <p class="intro-sub">Unique events filled with networking, workshops, seminars, and engaging conversations with the industry's leading experts.</p>
+</section>
+
+<section class="band wrap split">
+  <h2 class="label">Upcoming</h2>
+  <div class="event-list">
+    {% for e in collections.upcomingEvents %}
+      {{ eventCard(e) }}
+    {% else %}
+      <p class="empty">Our December event is in the works! <a href="/get-involved/">Join the list</a> to hear about it first.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="band wrap split">
+  <h2 class="label">Past</h2>
+  <div class="event-list">
+    {% for e in collections.pastEvents %}{{ eventCard(e, true) }}{% endfor %}
+  </div>
+</section>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set pageTitle = (title + " · " + site.name) if title else site.name %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ summary or description or site.description }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ summary or description or site.description }}">
+  <meta property="og:image" content="{{ site.url }}/assets/logo.png">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="brand"><img src="/assets/logo.png" alt="{{ site.name }}" width="230" height="46"></a>
+      <nav aria-label="Main">
+        {% set nav = [["About", "/about/"], ["Events", "/events/"], ["Insights", "/insights/"]] %}
+        {% for item in nav %}
+          <a href="{{ item[1] }}"{% if page.url.startsWith(item[1]) %} aria-current="page"{% endif %}>{{ item[0] }}</a>
+        {% endfor %}
+        <a href="/get-involved/" class="nav-cta"{% if page.url == "/get-involved/" %} aria-current="page"{% endif %}>Get involved</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <img src="/assets/logo.png" alt="{{ site.name }}" class="footer-logo" width="200" height="40">
+        <p class="footer-tag">{{ site.tagline }}</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/about/">About</a>
+        <a href="/events/">Events</a>
+        <a href="/insights/">Insights</a>
+        <a href="/get-involved/">Get involved</a>
+        <a href="{{ site.linkedin }}" rel="noopener">LinkedIn</a>
+      </nav>
+      <p class="copyright">&copy; {{ build.year }} {{ site.name }}</p>
+    </div>
+  </footer>
+
+  <script>window.BAEDA_FORM_ENDPOINT = {{ site.formEndpoint | dump | safe }}; window.BAEDA_EMAIL = {{ site.email | dump | safe }};</script>
+  <script src="/assets/forms.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+---
+layout: base.njk
+---
+<article class="event-detail wrap">
+  <p class="crumb"><a href="/events/">&larr; All events</a></p>
+  <p class="label">{% if isPast %}Past event{% else %}Upcoming event{% endif %}</p>
+  <h1>{{ title }}</h1>
+
+  <dl class="facts">
+    <div><dt>Date</dt><dd>{{ page.date | weekday }}, {{ page.date | longDate }}</dd></div>
+    {% if time %}<div><dt>Time</dt><dd>{{ time }}</dd></div>{% endif %}
+    <div><dt>Where</dt><dd>{{ location }}{% if address %}<br><span class="muted">{{ address }}</span>{% endif %}</dd></div>
+  </dl>
+
+  {% if rsvp_url %}
+    <p class="rsvp">
+      {% if isPast %}
+        <a class="btn btn-quiet" href="{{ rsvp_url }}" rel="noopener">View on Luma</a>
+      {% else %}
+        <a class="btn" href="{{ rsvp_url }}" rel="noopener">RSVP on Luma</a>
+        <span class="muted">Space is often limited, so register early.</span>
+      {% endif %}
+    </p>
+  {% endif %}
+
+  <div class="prose event-description">
+    {{ content | safe }}
+  </div>
+
+  {% if isPast %}
+  <aside class="note">
+    <p>Missed this one? <a href="/get-involved/">Join the list</a> to hear about the next event.</p>
+  </aside>
+  {% endif %}
+</article>

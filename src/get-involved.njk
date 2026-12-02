@@ -1,0 +1,65 @@
+---
+layout: base.njk
+title: Get involved
+permalink: /get-involved/
+---
+
+<section class="page-head wrap">
+  <p class="label">Get involved</p>
+  <h1>Join the list, host a meetup, or just say hello.</h1>
+  <p class="intro-sub">Send us a note and we'll get back to you. Tick the box to get event invitations and news, about once a month.</p>
+</section>
+
+<section class="band wrap split">
+  <h2 class="label">Contact</h2>
+  <form class="contact-form" data-form="contact" novalidate>
+    <input type="hidden" name="type" value="contact">
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="c-name">Name</label>
+        <input id="c-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="c-email">Email</label>
+        <input id="c-email" name="email" type="email" autocomplete="email" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="c-org">Organization <span class="opt">(optional)</span></label>
+      <input id="c-org" name="organization" autocomplete="organization">
+    </div>
+
+    <fieldset class="field">
+      <legend>I'm interested in <span class="opt">(optional)</span></legend>
+      <div class="checks">
+        <label><input type="checkbox" name="interests" value="Attending events"> Attending events</label>
+        <label><input type="checkbox" name="interests" value="Hosting or co-hosting an event"> Hosting or co-hosting an event</label>
+        <label><input type="checkbox" name="interests" value="Speaking or leading a tour"> Speaking or leading a tour</label>
+        <label><input type="checkbox" name="interests" value="Partnering or sponsoring"> Partnering or sponsoring</label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="c-msg">Message</label>
+      <textarea id="c-msg" name="message" rows="6" required></textarea>
+    </div>
+
+    <label class="check-line"><input type="checkbox" name="newsletter" value="yes" checked> Send me event invitations and news</label>
+
+    <div class="form-foot">
+      <button type="submit" class="btn">Send message</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</section>
+
+<section class="band wrap split">
+  <h2 class="label">Elsewhere</h2>
+  <div class="prose">
+    <p>Prefer email? Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    <p>Follow our founder on <a href="{{ site.linkedin }}" rel="noopener">LinkedIn</a> for event announcements and recaps.</p>
+  </div>
+</section>

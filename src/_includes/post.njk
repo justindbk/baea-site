@@ -1,0 +1,27 @@
+---
+layout: base.njk
+---
+<article class="post wrap">
+  <p class="crumb"><a href="/insights/">&larr; All insights</a></p>
+  <header class="post-head">
+    <p class="post-meta">
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time>
+      &middot; {{ content | readingTime }} min read
+      {% if author %}&middot; {{ author }}{% endif %}
+    </p>
+    <h1>{{ title }}</h1>
+    {% if topics %}
+    <ul class="tag-list" aria-label="Topics">
+      {% for t in topics %}<li><a href="/insights/topic/{{ t | slug }}/">{{ t }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+  {% if image %}<img class="post-image" src="{{ image }}" alt="">{% endif %}
+  <div class="prose post-body">
+    {{ content | safe }}
+  </div>
+  <footer class="post-foot">
+    <p>By {{ author or about.founder.name }}, {{ about.founder.role }} of the {{ site.name }}.</p>
+    <p><a class="btn" href="/get-involved/">Get involved</a></p>
+  </footer>
+</article>

@@ -1,0 +1,130 @@
+# Admin panel configuration for Pages CMS (https://app.pagescms.org).
+# Sign in there with GitHub, open this repository, and edit content in the browser.
+# Every save is a commit; the site rebuilds automatically in about a minute.
+
+media:
+  input: src/assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: posts
+    label: Insights (blog posts)
+    type: collection
+    path: src/insights/posts
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, topics]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+      - name: summary
+        label: Summary (shown on cards and in link previews)
+        type: text
+      - name: topics
+        label: Topics (used for filtering)
+        type: string
+        list: true
+      - name: image
+        label: Header image (optional)
+        type: image
+      - name: draft
+        label: Draft (hide from the site)
+        type: boolean
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: events
+    label: Events
+    type: collection
+    path: src/events
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, location]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Event name
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: time
+        label: Time (e.g. 4:00–6:30 pm)
+        type: string
+      - name: location
+        label: Venue and neighborhood (e.g. Theory, Downtown Oakland)
+        type: string
+        required: true
+      - name: address
+        label: Street address (optional)
+        type: string
+      - name: summary
+        label: One-line summary (shown on the event card)
+        type: text
+      - name: rsvp_url
+        label: Luma RSVP link
+        type: string
+      - name: draft
+        label: Draft (hide from the site)
+        type: boolean
+      - name: body
+        label: Full description
+        type: rich-text
+
+  - name: about
+    label: About page
+    type: file
+    path: src/_data/about.json
+    fields:
+      - name: mission
+        label: Mission statement
+        type: text
+      - name: story
+        label: Why we exist
+        type: text
+      - name: focusAreas
+        label: Focus areas
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Description, type: text }
+      - name: values
+        label: Values
+        type: string
+        list: true
+      - name: founder
+        label: Founder
+        type: object
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: role, label: Role, type: string }
+          - { name: photo, label: Photo, type: image }
+          - { name: bio, label: "Bio (separate paragraphs with a blank line)", type: text }
+          - { name: linkedin, label: LinkedIn URL, type: string }
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/_data/site.json
+    fields:
+      - { name: name, label: Organization name, type: string }
+      - { name: shortName, label: Short name, type: string }
+      - { name: url, label: Site address, type: string }
+      - { name: tagline, label: Tagline, type: text }
+      - { name: description, label: Description for search engines, type: text }
+      - { name: email, label: Contact email, type: string }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: formEndpoint, label: Form endpoint (Google Apps Script web app URL), type: string }

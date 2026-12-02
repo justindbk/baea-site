@@ -1,0 +1,70 @@
+---
+layout: base.njk
+title: About
+permalink: /about/
+---
+{% set f = about.founder %}
+
+<section class="page-head wrap">
+  <p class="label">About</p>
+  <h1>Bringing the Bay Area's economic development community together.</h1>
+</section>
+
+<section class="band wrap split">
+  <h2 class="label">Mission</h2>
+  <div class="prose">
+    <p class="statement">{{ about.mission }}</p>
+  </div>
+</section>
+
+<section class="band wrap split">
+  <h2 class="label">Why we exist</h2>
+  <div class="prose">
+    <p>{{ about.story }}</p>
+  </div>
+</section>
+
+<section class="band wrap split">
+  <h2 class="label">Focus areas</h2>
+  <ol class="focus-list">
+    {% for a in about.focusAreas %}
+    <li>
+      <h3>{{ a.title }}</h3>
+      <p>{{ a.text }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="band wrap split">
+  <h2 class="label">What we stand for</h2>
+  <ul class="values">
+    {% for v in about.values %}<li>{{ v }}</li>{% endfor %}
+  </ul>
+</section>
+
+<section class="band wrap split" id="leadership">
+  <h2 class="label">Leadership</h2>
+  <div class="person">
+    <div class="person-photo">
+      {% if f.photo %}
+        <img src="{{ f.photo }}" alt="Portrait of {{ f.name }}" width="640" height="800">
+      {% else %}
+        <span class="initials" aria-hidden="true">SdBK</span>
+      {% endif %}
+    </div>
+    <div class="prose">
+      <h3 class="person-name">{{ f.name }}</h3>
+      <p class="person-role">{{ f.role }}</p>
+      {% for para in f.bio.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+      {% if f.linkedin %}<p><a class="text-link" href="{{ f.linkedin }}" rel="noopener">LinkedIn &rarr;</a></p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <h2>Want to be part of it?</h2>
+    <a class="btn btn-light" href="/get-involved/">Get involved</a>
+  </div>
+</section>

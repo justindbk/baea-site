@@ -1,0 +1,39 @@
+{
+  "mission": "The Bay Area Economic Development Alliance brings together the people working on our region's economy, across cities, sectors and job titles, to learn from each other, share what works, and turn regional collaboration into action.",
+  "story": "People working in BIDs, chambers, city governments, CDFIs, and regional economic and workforce organizations rarely get the chance to connect across sectors, cities and regional pockets, even though we are all solving overlapping problems for the Bay Area's many diverse communities. The Alliance meets in a different city each month for informal meetups, expert panel discussions, neighborhood tours and site visits.",
+  "focusAreas": [
+    {
+      "title": "Strengthening partnerships",
+      "text": "Building lasting relationships between the public, private and nonprofit organizations that support the Bay Area's businesses and workers."
+    },
+    {
+      "title": "Aligning economic development, workforce and communities",
+      "text": "Connecting economic development with workforce development and community priorities, so that business growth creates good jobs and benefits neighborhoods."
+    },
+    {
+      "title": "Collaboration",
+      "text": "Bringing people together across city lines and job titles to compare notes, share lessons learned and adapt successful programs to new places."
+    },
+    {
+      "title": "Business retention, expansion and attraction",
+      "text": "Learning directly from local businesses, from manufacturers to storefront retailers, about what helps them stay, grow and choose the Bay Area."
+    },
+    {
+      "title": "Ecosystem building",
+      "text": "Making the region's networks of resources and expertise easier to find and use for the entrepreneurs, employers and organizations who can benefit from them."
+    }
+  ],
+  "values": [
+    "Collaboration",
+    "Equitable economic growth",
+    "Inclusive workforce opportunities",
+    "No jerks"
+  ],
+  "founder": {
+    "name": "Shifra de Benedictis-Kessner",
+    "role": "Founder",
+    "photo": "/assets/uploads/shifra-de-benedictis-kessner.jpg",
+    "bio": "Shifra de Benedictis-Kessner founded the Bay Area Economic Development Alliance in 2026 to convene Bay Area economic and workforce development professionals from across the region’s diverse cities, sectors, and communities. By creating informal, accessible opportunities to establish and strengthen relationships that rarely have room to form across jurisdictions and types of organizations, Shifra aims to facilitate new connections, sharing of best practices and lessons learned, increased collaboration on regional initiatives and partnerships, and advancement of innovative policies and programs.\n\nA lifelong Bay Area resident with more than 15 years of experience in economic development, small business support, and community revitalization, Shifra has worked across the full range of organizations the Alliance convenes. She began her career at the Downtown Berkeley Association, then served for six years as Executive Director of the Temescal Telegraph Business Improvement District in Oakland, where she managed a $700,000 operating budget, led the Repave Telegraph campaign to deliver a long-stalled corridor redesign that reflected local stakeholder needs, and provided hands-on support to businesses from site selection and permitting through opening and growth, helping drive year-over-year sales tax growth that outpaced the city.\n\nIn 2021, she expanded her work citywide as Small Business & Workforce Director at the Oakland Metropolitan Chamber of Commerce, then moved from the nonprofit sector to local government as Strategic Communications, Activations & BID Partnerships Manager at the City of Oakland Economic & Workforce Development Department. There, Shifra created and administered programs including the $434,000 Activate Oakland grant program, which funded 120 community events that drew 63,000 attendees, and the $750,000 Shop Safe Grants pilot, while providing technical support to Oakland’s 11 Business Improvement Districts. Most recently, as Economic Development Manager for the City of Fairfield, she led development and implementation of the new comprehensive economic development workplan, launched the City's first joint Business Retention & Expansion program, and established the Fairfield Local Partners Consortium of BIDs, chambers, and workforce and regional partners.\n\nShifra brings a collaborative, creative, and data-informed approach to solving problems and connecting people with resources and opportunities. She is a graduate of the California Association for Local Economic Development's Advanced Institute and has spoken at industry conferences including the Silicon Valley Economic Development Alliance's annual conference and the International Downtown Association's West Coast Urban District Forum. She holds a B.A. in Public Policy and Hispanic Studies from the College of William & Mary.",
+    "linkedin": "https://www.linkedin.com/in/shifradbk/"
+  }
+}

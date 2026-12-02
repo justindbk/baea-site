@@ -1,0 +1,19 @@
+---
+layout: base.njk
+pagination:
+  data: collections.postTags
+  size: 1
+  alias: topic
+permalink: "/insights/topic/{{ topic.slug }}/"
+eleventyComputed:
+  title: "{{ topic.name }} · Insights"
+---
+{% from "partials.njk" import postCard %}
+{% set activeTopic = topic.slug %}
+{% include "insights-head.njk" %}
+
+<section class="band wrap">
+  <div class="post-grid">
+    {% for p in topic.posts %}{{ postCard(p) }}{% endfor %}
+  </div>
+</section>

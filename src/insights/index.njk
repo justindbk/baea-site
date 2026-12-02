@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: Insights
+pagination:
+  data: collections.posts
+  size: 6
+  alias: posts
+permalink: "/insights/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+{% from "partials.njk" import postCard %}
+{% set activeTopic = "" %}
+{% include "insights-head.njk" %}
+
+<section class="band wrap">
+  <div class="post-grid">
+    {% for p in posts %}{{ postCard(p) }}{% endfor %}
+  </div>
+
+  {% if pagination.pages.length > 1 %}
+  <nav class="pager" aria-label="Pages">
+    {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">&larr; Newer</a>{% else %}<span></span>{% endif %}
+    <span class="pager-count">Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}</span>
+    {% if pagination.href.next %}<a href="{{ pagination.href.next }}">Older &rarr;</a>{% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
+</section>

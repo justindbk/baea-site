@@ -1,0 +1,39 @@
+{% macro eventCard(e, past=false) %}
+<article class="event-card{% if past %} is-past{% endif %}">
+  <p class="event-date">
+    <span class="dow">{{ e.date | weekday }}</span>
+    <span class="md">{{ e.date | shortDate }}</span>
+    <span class="yr">{{ e.date | year }}</span>
+  </p>
+  <div class="event-body">
+    <h3><a href="{{ e.url }}">{{ e.data.title }}</a></h3>
+    <p class="event-meta">{{ e.data.location }}{% if e.data.time %} &middot; {{ e.data.time }}{% endif %}</p>
+    {% if e.data.summary %}<p class="event-summary">{{ e.data.summary }}</p>{% endif %}
+  </div>
+  <p class="event-action"><a class="btn btn-small{% if past %} btn-quiet{% endif %}" href="{{ e.url }}">More info</a></p>
+</article>
+{% endmacro %}
+
+{% macro postCard(p) %}
+<article class="post-card">
+  <p class="post-meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | longDate }}</time></p>
+  <h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
+  {% if p.data.summary %}<p>{{ p.data.summary }}</p>{% endif %}
+  {% if p.data.topics %}
+  <ul class="tag-list" aria-label="Topics">
+    {% for t in p.data.topics %}<li><a href="/insights/topic/{{ t | slug }}/">{{ t }}</a></li>{% endfor %}
+  </ul>
+  {% endif %}
+</article>
+{% endmacro %}
+
+{% macro newsletterForm(id="newsletter") %}
+<form class="inline-form" data-form="newsletter" novalidate>
+  <input type="hidden" name="type" value="newsletter">
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label for="{{ id }}-email" class="sr-only">Email address</label>
+  <input id="{{ id }}-email" type="email" name="email" placeholder="you@example.org" autocomplete="email" required>
+  <button type="submit" class="btn">Sign up</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+{% endmacro %}
