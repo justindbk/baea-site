@@ -1,12 +1,17 @@
 // Eleventy builds the site from /src into /_site.
 // GitHub Actions runs this on every change (see .github/workflows/deploy.yml).
 
+import { HtmlBasePlugin } from "@11ty/eleventy";
+
 const slugify = (s) =>
   String(s).toLowerCase().trim().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 const toDate = (d) => (d instanceof Date ? d : new Date(d));
 
 export default function (eleventyConfig) {
+  // Rewrites /links for the github.io address (/baea-site/) until the custom domain is live.
+  eleventyConfig.addPlugin(HtmlBasePlugin);
+
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy("src/CNAME");
 
@@ -62,6 +67,7 @@ export default function (eleventyConfig) {
 
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
+    pathPrefix: process.env.PATH_PREFIX || "/",
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
   };
