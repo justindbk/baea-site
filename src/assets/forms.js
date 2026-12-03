@@ -3,7 +3,6 @@
 // The script saves each submission as a row in a Google Sheet.
 (function () {
   var endpoint = window.BAEDA_FORM_ENDPOINT || "";
-  var CONTACT = window.BAEDA_EMAIL || "";
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   function setStatus(form, msg, kind) {
@@ -50,7 +49,7 @@
       }
 
       if (!endpoint) {
-        setStatus(form, "This form isn't connected yet. Please email " + CONTACT + ".", "err");
+        setStatus(form, "Sorry, this form isn't working right now. Please try again later.", "err");
         return;
       }
 
@@ -67,7 +66,7 @@
             : "Thanks! Your message has been sent and we'll be in touch soon.", "ok");
         })
         .catch(function () {
-          setStatus(form, "Something went wrong. Please try again, or email " + CONTACT + ".", "err");
+          setStatus(form, "Something went wrong. Please try again in a moment.", "err");
         })
         .finally(function () { btn.disabled = false; });
     });

@@ -125,6 +125,5 @@ content:
       - { name: url, label: Site address, type: string }
       - { name: tagline, label: Tagline, type: text }
       - { name: description, label: Description for search engines, type: text }
-      - { name: email, label: Contact email, type: string }
       - { name: linkedin, label: LinkedIn URL, type: string }
       - { name: formEndpoint, label: Form endpoint (Google Apps Script web app URL), type: string }

@@ -59,7 +59,6 @@ To give someone else access, add them as a collaborator on the GitHub repository
 ---
 
 ## Before launch
-- [ ] Set the real contact email in Site settings. It's currently a placeholder, `hello@bayareaeconomicalliance.com`.
 - [ ] Review the focus area descriptions and the Insights posts. The posts are adapted from LinkedIn, and some dates are approximate.
 - [ ] Add the next event.
 
