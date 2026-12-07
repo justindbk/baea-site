@@ -4,7 +4,6 @@ layout: base.njk
 {% from "partials.njk" import eventCard, postCard, newsletterForm %}
 
 <section class="intro wrap">
-  <p class="kicker">Est. 2026 &middot; Meeting monthly across the Bay Area</p>
   <h1>{{ site.tagline }}</h1>
   <p class="intro-sub">Meetups, tours and conversations for people working in economic development, workforce, small business and community development.</p>
   <div class="actions">
@@ -14,7 +13,7 @@ layout: base.njk
 </section>
 
 <section class="band wrap split">
-  <h2 class="label">Events</h2>
+  <h2 class="section-title">Events</h2>
   <div>
     {% if collections.upcomingEvents.length %}
       <h3 class="sub">Coming up</h3>
@@ -33,7 +32,7 @@ layout: base.njk
 </section>
 
 <section class="band wrap split">
-  <h2 class="label">Insights</h2>
+  <h2 class="section-title">Insights</h2>
   <div>
     <div class="post-grid">
       {% for p in collections.posts | limit(3) %}{{ postCard(p) }}{% endfor %}

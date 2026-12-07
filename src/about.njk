@@ -6,26 +6,25 @@ permalink: /about/
 {% set f = about.founder %}
 
 <section class="page-head wrap">
-  <p class="label">About</p>
   <h1>Bringing the Bay Area's economic development community together.</h1>
 </section>
 
 <section class="band wrap split">
-  <h2 class="label">Mission</h2>
+  <h2 class="section-title">Mission</h2>
   <div class="prose">
     <p class="statement">{{ about.mission }}</p>
   </div>
 </section>
 
 <section class="band wrap split">
-  <h2 class="label">Why we exist</h2>
+  <h2 class="section-title">Why we exist</h2>
   <div class="prose">
     <p>{{ about.story }}</p>
   </div>
 </section>
 
 <section class="band wrap split">
-  <h2 class="label">Focus areas</h2>
+  <h2 class="section-title">Focus areas</h2>
   <ol class="focus-list">
     {% for a in about.focusAreas %}
     <li>
@@ -37,14 +36,14 @@ permalink: /about/
 </section>
 
 <section class="band wrap split">
-  <h2 class="label">What we stand for</h2>
+  <h2 class="section-title">What we stand for</h2>
   <ul class="values">
     {% for v in about.values %}<li>{{ v }}</li>{% endfor %}
   </ul>
 </section>
 
 <section class="band wrap split" id="leadership">
-  <h2 class="label">Leadership</h2>
+  <h2 class="section-title">Leadership</h2>
   <div class="person">
     <div class="person-photo">
       {% if f.photo %}
